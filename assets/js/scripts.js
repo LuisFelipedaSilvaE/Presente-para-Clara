@@ -5,12 +5,13 @@ const yuubeeForm = document.querySelector("#ask-yuubee-form");
 const selection = document.querySelector(".selection");
 const menuAnimation = document.querySelector(".animation-complementation");
 const mainMenu = document.querySelector("aside.menu");
-const spinner = document.createElement("span");
 const askAgainButton = document.querySelector(".ask-again");
 const askButton = document.querySelector("#ask-yuubee");
 const carouselUpArrow = document.querySelector(".carousel-arrow-up");
 const carouselDownArrow = document.querySelector(".carousel-arrow-down");
 const skills = document.querySelectorAll(".skill");
+const likeButtons = document.querySelectorAll(".like-button");
+const likeEverySkinButton = document.querySelector(".like-all-button");
 const skillDescription = [
   {
     name: `Feline Friendship`,
@@ -21,7 +22,7 @@ const skillDescription = [
               an ally, Yuumi grants them Friendship stacks when they kill enemy
               champions or minions. The ally with the highest Friendship stack
               becomes Yuumi’s Best Friend, which empowers her abilities towards
-              them.`,
+              them.`
   },
   {
     name: `Prowling Projectile`,
@@ -31,7 +32,7 @@ const skillDescription = [
               to get to its target. While Attached, the missile can be
               controlled with your cursor. Best Friend Bonus: Applies Slow on
               hit, and when hitting an enemy champion, Yuumi’s Attached ally
-              gains bonus Magic Damage toward them.`,
+              gains bonus Magic Damage toward them.`
   },
   {
     name: `You and Me!`,
@@ -39,14 +40,14 @@ const skillDescription = [
     description: `Passive: While Yuumi is Attached to her Best Friend, She gains
               bonus Healing and Shielding, and her Best Friend also receives
               additional Healing effects. Active: Yuumi dashes to a target ally,
-              becoming untargetable from everything except turrets.`,
+              becoming untargetable from everything except turrets.`
   },
   {
     name: `Zoomies`,
     skillType: `3`,
     description: `Yuumi grants herself a Shield and gains Attack Speed. She also
               gains Move Speed while the Shield is active. If Yuumi is Attached,
-              Zoomies affect her ally.`,
+              Zoomies affect her ally.`
   },
   {
     name: `Final Chapter`,
@@ -56,19 +57,49 @@ const skillDescription = [
               bonus effect. Allied champions hit by the waves are Healed, with
               increased Healing for the Best Friend. Excess Healing converts
               into a Shield. Enemies struck by the waves take Magic Damage and
-              are Slowed. The Slow stacks and refreshes on each hit.`,
-  },
+              are Slowed. The Slow stacks and refreshes on each hit.`
+  }
 ];
-const carouselItemStyles = skills[0].computedStyleMap();
+let translateValue = 0;
 let isCarouselRow = false;
+let carouselItemSize;
+let carouselSpacing;
+let likedSkins = [];
+const heartIcon = `<svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="30"
+    height="30"
+    viewBox="0 0 24 24"
+    fill="transparent"
+    stroke="var(--secondary-color)"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    class="lucide lucide-heart-icon lucide-heart"
+  >
+    <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
+  </svg>`;
+
+const crackeHeartIcon = `<svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="30"
+    height="30"
+    viewBox="0 0 24 24"
+    fill="transparent"
+    stroke="var(--secondary-color)"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    class="lucide lucide-heart-crack-icon lucide-heart-crack"
+  >
+    <path d="M12.409 5.824c-.702.792-1.15 1.496-1.415 2.166l2.153 2.156a.5.5 0 0 1 0 .707l-2.293 2.293a.5.5 0 0 0 0 .707L12 15" />
+    <path d="M13.508 20.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5a5.5 5.5 0 0 1 9.591-3.677.6.6 0 0 0 .818.001A5.5 5.5 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5z" />
+  </svg>`;
+const carouselItemStyles = skills[0].computedStyleMap();
 const carouselStyles = document
   .querySelector(".skills-container")
   .computedStyleMap();
-let carouselItemSize;
-let carouselSpacing;
-let translateValue = 0;
-calcCarouselTranslateValue();
-
+const spinner = document.createElement("span");
 spinner.className = "spinner";
 const dots = [..."..."].map((dot, index) => {
   let dotSpan = document.createElement("span");
@@ -76,6 +107,85 @@ const dots = [..."..."].map((dot, index) => {
   dotSpan.style.display = "inline-block";
   dotSpan.style.animation = `1.5s loading ease-in-out ${index - index * 0.85}s infinite normal`;
   return dotSpan;
+});
+let isEverySkinLiked;
+
+document.addEventListener("DOMContentLoaded", () => {
+  const savedLikedSkins = JSON.parse(localStorage.getItem("liked-skins"));
+
+  if (savedLikedSkins === null || savedLikedSkins.length === 0) {
+    return;
+  }
+
+  likeButtons.forEach((button, index) => {
+    if (savedLikedSkins.includes(index)) {
+      button.firstElementChild.classList.add("heart-fill");
+      button.dataset.isLiked = "true";
+    }
+  });
+
+  isEverySkinLiked = checkLikedSkins();
+
+  if (isEverySkinLiked) {
+    likeEverySkinButton.textContent = "Dislike every skin";
+  }
+});
+
+calcCarouselTranslateValue();
+
+likeEverySkinButton.addEventListener("click", () => {
+  likeEverySkinButton.disabled = true;
+
+  if (isEverySkinLiked) {
+    likeEverySkinButton.textContent = "Like every skin";
+
+    likeButtons.forEach((button, index) => {
+      if (button.dataset.isLiked === "false") {
+        return;
+      }
+
+      animateLikeButton(button, index);
+    });
+
+    isEverySkinLiked = false;
+  } else {
+    likeEverySkinButton.textContent = "Dislike every skin";
+    likeButtons.forEach((button, index) => {
+      if (button.dataset.isLiked === "true") {
+        return;
+      }
+
+      animateLikeButton(button, index);
+      isEverySkinLiked = true;
+    });
+  }
+
+  setTimeout(() => {
+    likeEverySkinButton.disabled = false;
+  }, 350);
+});
+
+likeButtons.forEach((button, index) => {
+  button.addEventListener("click", () => {
+    button.disabled = true;
+
+    if (
+      localStorage.getItem("liked-skins") !== null &&
+      JSON.parse(localStorage.getItem("liked-skins")).length > 0
+    ) {
+      likedSkins = JSON.parse(localStorage.getItem("liked-skins"));
+    }
+
+    animateLikeButton(button, index);
+
+    if (checkLikedSkins()) {
+      isEverySkinLiked = true;
+      likeEverySkinButton.textContent = "Dislike every skin";
+    } else {
+      isEverySkinLiked = false;
+      likeEverySkinButton.textContent = "Like every skin";
+    }
+  });
 });
 
 window.addEventListener("scroll", () => {
@@ -94,10 +204,8 @@ window.addEventListener("resize", () => {
   }
 
   translateValue = 0;
-  skills.forEach((skill) => {
-    skill.style.transform = "translateY(0)";
-    skill.style.transform = "translateX(0)";
-  });
+  document.querySelector(".skills-container").style.transform =
+    "translate(0, 0)";
 
   calcCarouselTranslateValue();
 });
@@ -130,7 +238,7 @@ document.querySelectorAll(".skin-cell").forEach((img, index) => {
       "rgb(255, 175, 100)",
       "rgb(220, 195, 220)",
       "rgb(135, 120, 255)",
-      "rgb(255, 160, 205)",
+      "rgb(255, 160, 205)"
     ];
     let dialogSpan = [img.dataset.rarity, img.dataset.limited];
     let src = img.getAttribute("src");
@@ -235,26 +343,24 @@ document.querySelector(".new-question").addEventListener("click", () => {
 
 carouselDownArrow.addEventListener("click", () => {
   resetCarouselArrowsOpacity();
+
   translateValue -= carouselItemSize + carouselSpacing;
   if (translateValue < -(carouselItemSize + carouselSpacing)) {
     disableCarouselDownArrow();
   }
-
-  skills.forEach((skill) => {
-    skill.style.transform = `translate${isCarouselRow ? "X" : "Y"}(${translateValue}rem)`;
-  });
+  document.querySelector(".skills-container").style.transform =
+    `translate${isCarouselRow ? "X" : "Y"}(${translateValue}rem)`;
 });
 
 carouselUpArrow.addEventListener("click", () => {
   resetCarouselArrowsOpacity();
+
   translateValue += carouselItemSize + carouselSpacing;
   if (translateValue > -(carouselItemSize + carouselSpacing)) {
     disableCarouselUpArrow();
   }
-
-  skills.forEach((skill) => {
-    skill.style.transform = `translate${isCarouselRow ? "X" : "Y"}(${translateValue}rem)`;
-  });
+  document.querySelector(".skills-container").style.transform =
+    `translate${isCarouselRow ? "X" : "Y"}(${translateValue}rem)`;
 });
 
 skills.forEach((skill, index) => {
@@ -307,6 +413,34 @@ function calcCarouselTranslateValue() {
       break;
     }
   }
+}
+
+function checkLikedSkins() {
+  return [...likeButtons].every((button) => button.dataset.isLiked === "true");
+}
+
+function animateLikeButton(likeButton, index) {
+  if (likeButton.dataset.isLiked === "true") {
+    likedSkins = likedSkins.filter((skinIndex) => skinIndex !== index);
+    localStorage.setItem("liked-skins", JSON.stringify(likedSkins));
+    likeButton.insertAdjacentHTML("beforeend", crackeHeartIcon);
+    likeButton.firstElementChild.classList.remove("heart-fill");
+    likeButton.lastElementChild.classList.add("dislike-animation");
+  } else {
+    likedSkins.includes(index) ? undefined : likedSkins.push(index);
+    localStorage.setItem("liked-skins", JSON.stringify(likedSkins));
+    likeButton.insertAdjacentHTML("beforeend", heartIcon);
+    likeButton.firstElementChild.classList.add("heart-fill");
+    likeButton.lastElementChild.classList.add("like-animation");
+  }
+
+  likeButton.dataset.isLiked =
+    likeButton.dataset.isLiked === "false" ? "true" : "false";
+
+  setTimeout(() => {
+    likeButton.removeChild(likeButton.lastElementChild);
+    likeButton.disabled = false;
+  }, 350);
 }
 
 function resetCarouselArrowsOpacity() {

@@ -1,14 +1,35 @@
-/* :root serve para criar variáveis css */
+/* 
+  :root serve para criar variáveis css 
+  ./ (ponto-barra): Refere-se ao diretório ATUAL.
+  ../ (ponto-ponto-barra): Refere-se ao diretório PAI
+  (um nível acima).
+*/
 @import url("https://fonts.googleapis.com/css2?family=Chewy&display=swap");
 
 :root {
-  --primary-color: rgb(51, 0, 85);
+  --purple-800: rgb(51, 0, 85);
+  --red-600: rgb(220, 20, 60);
+  --gray-500: rgb(138, 138, 138);
+  --gray-100: rgb(238, 238, 238);
   --white: rgb(255, 255, 255);
   --black: rgb(0, 0, 0);
-  --gray: rgba(138, 138, 138);
-  --very-light-gray: rgb(238, 238, 238);
-  --gap: 3rem;
-  --secondary-color: rgb(220, 20, 60);
+
+  --color-primary: var(--purple-800);
+  --color-background-primary: var(--color-primary);
+  --color-background-secondary: var(--white);
+  --color-text-primary: var(--color-primary);
+  --color-text-contrast: var(--white);
+  --background-image-main: url(/assets/img/main-bg.svg);
+
+  --nav-min-height: 5.8rem;
+
+  --spacing-xs: 0.4rem;
+  --spacing-sm: 0.8rem;
+  --spacing-md: 1.2rem;
+  --spacing-lg: 1.6rem;
+  --spacing-xl: 2.4rem;
+  --spacing-2xl: calc(var(--spacing-xl) * 1.5);
+  --spacing-3xl: calc(var(--spacing-xl) * 2.5);
 }
 
 * {
@@ -25,7 +46,7 @@ html {
 body {
   font-family: "Open Sans", sans-serif;
   font-size: 2rem;
-  color: var(--primary-color);
+  color: var(--color-text-primary);
   line-height: 1.5;
 }
 
@@ -144,39 +165,34 @@ table th {
   white-space: nowrap;
   padding: 0.5rem 1rem;
   text-align: left;
-  border: 0.1rem solid var(--very-light-gray);
+  border: 0.1rem solid var(--gray-100);
 }
 
 tfoot td,
 table th {
-  background-color: var(--very-light-gray);
+  background-color: var(--gray-100);
 }
 
 .white-bg {
   background-color: var(--white);
-  color: var(--primary-color);
-}
-
-.main-bg {
-  /* ./ (ponto-barra): Refere-se ao diretório ATUAL.
-  ../ (ponto-ponto-barra): Refere-se ao diretório PAI
-  (um nível acima). */
-  background-image: url("../img/main-bg.svg");
-  background-size: cover;
-  background-position: center center;
-  color: var(--white);
-  z-index: 0;
+  color: var(--color-text-primary);
 }
 
 .main-content {
-  /* background-color: var(--white); */
   max-width: 120rem;
   margin: 0 auto;
-  padding: 10rem var(--gap);
+  padding: var(--spacing-3xl) var(--spacing-2xl);
 }
 
-.section {
-  min-height: 100vh;
+section:not(#ask) {
+  min-height: calc(100vh - var(--nav-min-height));
+}
+
+section:nth-of-type(odd) {
+  background-image: var(--background-image-main);
+  background-size: cover;
+  background-position: center center;
+  color: var(--white);
 }
 
 .menu {
@@ -196,6 +212,7 @@ table th {
   justify-content: space-between;
   align-items: center;
   padding: 0 3rem;
+  min-height: var(--nav-min-height);
 }
 
 .menu h1 {
@@ -203,7 +220,7 @@ table th {
 }
 
 .menu h1 a {
-  color: var(--primary-color);
+  color: var(--color-text-primary);
 }
 
 #navigation {
@@ -211,12 +228,12 @@ table th {
   list-style: none;
   justify-content: center;
   align-items: center;
-  gap: 2.5rem;
+  gap: var(--spacing-xl);
 }
 
 #navigation > li > a {
   display: block;
-  padding: 2rem 0;
+  padding-block: var(--spacing-md);
   font-size: 1.8rem;
   position: relative;
 }
@@ -224,11 +241,11 @@ table th {
 #navigation > li > a::after {
   content: "";
   position: absolute;
-  bottom: 1.75rem;
+  bottom: var(--spacing-md);
   left: 50%;
   width: 0;
   height: 0.2rem;
-  background-color: var(--secondary-color);
+  background-color: var(--red-600);
   transition: all 300ms ease-in-out;
 }
 
@@ -245,7 +262,7 @@ table th {
   position: relative;
   display: grid;
   grid-template-columns: 1fr 1.5fr;
-  gap: var(--gap);
+  gap: var(--spacing-xl);
   min-height: 100vh;
 }
 
@@ -257,7 +274,7 @@ table th {
 }
 
 .intro-text-content {
-  gap: var(--gap);
+  gap: var(--spacing-xl);
 }
 
 .intro-img img {
@@ -268,7 +285,7 @@ table th {
 .top3-content {
   max-width: 64rem;
   display: flex;
-  gap: var(--gap);
+  gap: var(--spacing-xl);
   flex-flow: column nowrap;
   justify-content: center;
   text-align: center;
@@ -296,7 +313,7 @@ table th {
   display: flex;
   flex-flow: row wrap;
   justify-content: center;
-  gap: 1rem;
+  gap: var(--spacing-md);
 }
 
 .carousel {
@@ -305,7 +322,7 @@ table th {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 1rem;
+  gap: var(--spacing-md);
 }
 
 .skills-section {
@@ -313,7 +330,7 @@ table th {
   justify-content: space-between;
   flex-flow: row;
   max-width: 100%;
-  gap: 1rem;
+  gap: var(--spacing-md);
 }
 
 .selected-skill-desctiption {
@@ -321,7 +338,7 @@ table th {
   width: 75%;
   flex-direction: column;
   align-items: center;
-  gap: 2.5rem;
+  gap: var(--spacing-xl);
 }
 
 #skill-description {
@@ -336,7 +353,7 @@ table th {
 .skills-container {
   display: flex;
   flex-flow: column;
-  gap: 1rem;
+  gap: var(--spacing-md);
   transition: all 250ms ease-in-out;
 }
 
@@ -359,7 +376,7 @@ table th {
   justify-content: center;
   align-items: center;
   font-size: 2.5rem;
-  background-color: var(--primary-color);
+  background-color: var(--color-background-primary);
   width: 5rem;
   height: 5rem;
   border-radius: 50%;
@@ -375,7 +392,7 @@ table th {
   align-items: center;
   flex: 1 1 0;
   width: auto;
-  gap: 1.5rem;
+  gap: var(--spacing-md);
   transition:
     opacity 350ms ease,
     transform 350ms ease;
@@ -383,7 +400,7 @@ table th {
 
 .skill:hover:not(.selected-skill) {
   opacity: 1;
-  transform: scale(1.1) translateY(0.55rem);
+  transform: scale(1.05) translateY(0.55rem);
 }
 
 .skill > img {
@@ -405,7 +422,7 @@ table th {
 }
 
 .grid-two {
-  gap: var(--gap);
+  gap: var(--spacing-xl);
 }
 
 .skills-container,
@@ -447,10 +464,10 @@ table th {
     transform: translate(0);
   }
   35% {
-    fill: var(--secondary-color);
+    fill: var(--red-600);
   }
   100% {
-    fill: var(--secondary-color);
+    fill: var(--red-600);
     opacity: 0;
     transform: scale(1.5) translate(0, -2rem);
   }
@@ -479,14 +496,18 @@ table th {
 }
 
 .heart-fill {
-  fill: var(--secondary-color);
+  fill: var(--red-600);
+}
+
+.gallery-img-wrapper {
+  display: flex;
+  position: relative;
+  flex: 0 1 36.8rem;
 }
 
 .gallery-img {
-  border-radius: 1rem;
+  border-radius: var(--spacing-md);
   overflow: hidden;
-  position: relative;
-  width: 36rem;
 }
 
 .gallery-img:hover > .skin-cell {
@@ -506,7 +527,7 @@ table th {
 .grid-one-content {
   display: flex;
   flex-flow: column wrap;
-  gap: var(--gap);
+  gap: var(--spacing-xl);
   justify-content: center;
   min-height: 100vh;
 }
@@ -564,7 +585,7 @@ table th {
   justify-content: center;
   align-items: center;
   border: none;
-  gap: var(--gap);
+  gap: var(--spacing-xl);
 }
 
 .ask-yuubee-container {
@@ -572,7 +593,7 @@ table th {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 1.5rem;
+  gap: var(--spacing-md);
 }
 
 .ask-yuubee-container h2,
@@ -591,7 +612,7 @@ table th {
   flex-flow: row wrap;
   justify-content: center;
   align-items: center;
-  gap: 1.5rem;
+  gap: var(--spacing-md);
 }
 
 .ask-yuubee-container .options {
@@ -631,7 +652,7 @@ table th {
     "Open Sans",
     "Helvetica Neue",
     sans-serif;
-  gap: 1.5rem;
+  gap: var(--spacing-md);
 }
 
 .selection > h3 {
@@ -681,12 +702,12 @@ table th {
 }
 
 .given-options > span:not(.opt) {
-  color: var(--primary-color);
+  color: var(--color-text-primary);
 }
 
 .chosen {
   justify-content: center;
-  gap: 2rem;
+  gap: var(--spacing-lg);
 }
 
 .chosen > .spinner {
@@ -699,7 +720,7 @@ table th {
   position: relative;
   overflow: hidden;
   background-color: transparent;
-  color: var(--primary-color);
+  color: var(--color-text-primary);
   z-index: 0;
   width: 100%;
   max-width: 50rem;
@@ -707,7 +728,7 @@ table th {
   font-size: inherit;
   font-family: inherit;
   border-radius: 0.5rem;
-  border: 0.25rem solid var(--primary-color);
+  border: 0.25rem solid var(--color-primary);
   transition: all 300ms ease-in-out;
 }
 
@@ -724,7 +745,7 @@ table th {
   left: 0;
   top: 0;
   transform: translateX(-100%);
-  background-color: var(--primary-color);
+  background-color: var(--color-background-primary);
   width: 100%;
   height: 100%;
   transition: all 300ms ease-in-out;
@@ -740,7 +761,7 @@ table th {
   display: inline-block;
   width: 2.5rem;
   height: 2.5rem;
-  border: 0.5rem solid var(--primary-color);
+  border: 0.5rem solid var(--color-primary);
   border-right-color: transparent;
   border-radius: 50%;
   animation: 1s spin linear 0s infinite normal;
@@ -783,7 +804,7 @@ table th {
 .form-group input:focus,
 .form-group textarea:focus {
   caret-color: var(--white);
-  box-shadow: 0 0 1rem 0.25rem var(--primary-color);
+  box-shadow: 0 0 1rem 0.25rem var(--color-primary);
 }
 
 body .full-width {
@@ -806,10 +827,10 @@ body .full-width {
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  gap: 2rem;
+  gap: var(--spacing-lg);
   width: 100%;
-  border: 0.5rem solid var(--primary-color);
-  color: var(--primary-color);
+  border: 0.5rem solid var(--color-primary);
+  color: var(--color-text-primary);
 }
 
 .like-all-button {
@@ -834,11 +855,11 @@ body .full-width {
 .form-group button:hover {
   border-radius: 1rem;
   background: var(--white);
-  color: var(--primary-color);
+  color: var(--color-text-primary);
 }
 
 #ask-yuubee:hover {
-  background-color: var(--primary-color);
+  background-color: var(--color-background-primary);
   color: var(--white);
 }
 
@@ -849,14 +870,14 @@ body .full-width {
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-  color: var(--very-light-gray);
+  color: var(--gray-100);
 }
 
 .footer {
   padding: 2rem 0;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: var(--spacing-md);
   text-align: center;
   color: #4b0082;
 }
@@ -888,7 +909,7 @@ body .full-width {
   display: none;
   justify-content: center;
   align-items: center;
-  background-color: var(--primary-color);
+  background-color: var(--color-background-primary);
   width: 5rem;
   height: 5rem;
   color: var(--white);
@@ -936,7 +957,7 @@ body .full-width {
   justify-content: center;
   width: 100%;
   padding: 0 3.5rem;
-  gap: 1.5rem;
+  gap: var(--spacing-md);
 }
 
 .dialog-content > h4 {
@@ -953,7 +974,7 @@ body .full-width {
 }
 
 .dialog-heading {
-  background-color: var(--very-light-gray);
+  background-color: var(--gray-100);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -992,7 +1013,7 @@ body .full-width {
 }
 
 .dialog > .dialog-heading > .dialog-x-menu:hover {
-  background-color: var(--secondary-color);
+  background-color: var(--red-600);
 }
 
 .dialog > .dialog-heading > .dialog-x-menu:hover > div {
@@ -1017,13 +1038,9 @@ body .full-width {
   transform: translateY(-0.6rem) rotate(-45deg);
 }
 
-@media (max-width: 1175px) {
-  .gallery-img {
-    flex: 1 1 calc(50% - 0.5rem);
-  }
-
-  .last-skin {
-    flex-grow: 0;
+@media (max-width: 1214px) {
+  .gallery-img-wrapper {
+    flex: 0 1 calc(50% - var(--spacing-md) / 2);
   }
 }
 
@@ -1035,7 +1052,7 @@ body .full-width {
     width: 100%;
     height: 100%;
     white-space: nowrap;
-    scrollbar-color: var(--primary-color) var(--white);
+    scrollbar-color: var(--color-text-primary) var(--white);
   }
 }
 
@@ -1107,7 +1124,7 @@ body .full-width {
     bottom: 0;
     width: 100%;
     height: 100%;
-    background-color: var(--very-light-gray);
+    background-color: var(--gray-100);
     transition: all 1s
       linear(
         0 0%,
@@ -1167,7 +1184,7 @@ body .full-width {
   }
 
   #navigation {
-    gap: 1.5rem;
+    gap: var(--spacing-md);
   }
 
   .nav-menu-content {
@@ -1183,7 +1200,7 @@ body .full-width {
   #navigation > li > a:hover {
     font-size: 105%;
     font-weight: bold;
-    color: var(--secondary-color);
+    color: var(--red-600);
   }
 
   #navigation > li > a::after {
@@ -1204,7 +1221,7 @@ body .full-width {
     z-index: 2;
     top: 2rem;
     right: 2rem;
-    background-color: var(--primary-color);
+    background-color: var(--color-background-primary);
     width: 5rem;
     height: 5rem;
     padding: 0.85rem;
@@ -1215,7 +1232,7 @@ body .full-width {
     transition: transform 300ms ease-in-out;
     width: 100%;
     border-radius: 1rem;
-    background-color: var(--white);
+    background-color: var(--color-background-secondary);
     border: 0.2rem solid var(--white);
   }
 
@@ -1271,7 +1288,7 @@ body .full-width {
     align-items: center;
     justify-content: center;
     padding: 0 3.5rem;
-    gap: 1.5rem;
+    gap: var(--spacing-md);
   }
 
   .form-group input,
@@ -1329,7 +1346,7 @@ body .full-width {
     grid-column: span 2;
   }
 
-  .gallery-container > .gallery-img {
+  .gallery-container > .gallery-img-wrapper {
     width: auto;
     flex: 1 1 100%;
   }

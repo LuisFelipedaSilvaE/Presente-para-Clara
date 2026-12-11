@@ -1,0 +1,263 @@
+:root {
+  --gray-1: #fcfcfd;
+  --gray-2: #f9f9fb;
+  --gray-3: #eff0f3;
+  --gray-4: #e7e8ec;
+  --gray-5: #e0e1e6;
+  --gray-6: #d8d9e0;
+  --gray-7: #cdced7;
+  --gray-8: #b9bbc6;
+  --gray-9: #8b8d98;
+  --gray-10: #80828d;
+  --gray-11: #62636c;
+  --gray-12: #1e1f24;
+
+  --gray-a1: #00005503;
+  --gray-a2: #00005506;
+  --gray-a3: #00104010;
+  --gray-a4: #000b3618;
+  --gray-a5: #0009321f;
+  --gray-a6: #00073527;
+  --gray-a7: #00063332;
+  --gray-a8: #00083046;
+  --gray-a9: #00051d74;
+  --gray-a10: #00051b7f;
+  --gray-a11: #0002119d;
+  --gray-a12: #000107e1;
+
+  --gray-contrast: #ffffff;
+  --gray-surface: #ffffffcc;
+  --gray-indicator: #8b8d98;
+  --gray-track: #8b8d98;
+
+  --purple-1: #fdfcff;
+  --purple-2: #fbf7ff;
+  --purple-3: #f6edff;
+  --purple-4: #f0e1ff;
+  --purple-5: #e8d4ff;
+  --purple-6: #dec3ff;
+  --purple-7: #d0acfa;
+  --purple-8: #be8ef4;
+  --purple-9: #305;
+  --purple-10: #491d6e;
+  --purple-11: #7c4cab;
+  --purple-12: #441768;
+
+  --purple-a1: #5500ff03;
+  --purple-a2: #8000ff08;
+  --purple-a3: #8000ff12;
+  --purple-a4: #8000ff1e;
+  --purple-a5: #7701ff2b;
+  --purple-a6: #7300ff3c;
+  --purple-a7: #6f00f053;
+  --purple-a8: #6d00e771;
+  --purple-a9: #330055;
+  --purple-a10: #32005be2;
+  --purple-a11: #450088b3;
+  --purple-a12: #320059e8;
+
+  --purple-contrast: #fff;
+  --purple-surface: #faf5ffcc;
+  --purple-indicator: #305;
+  --purple-track: #305;
+}
+
+.dark {
+  --gray-1: #111113;
+  --gray-2: #19191b;
+  --gray-3: #222325;
+  --gray-4: #292a2e;
+  --gray-5: #303136;
+  --gray-6: #393a40;
+  --gray-7: #46484f;
+  --gray-8: #5f606a;
+  --gray-9: #6c6e79;
+  --gray-10: #797b86;
+  --gray-11: #b2b3bd;
+  --gray-12: #eeeef0;
+
+  --gray-a1: #1111bb03;
+  --gray-a2: #cbcbf90b;
+  --gray-a3: #d6e2f916;
+  --gray-a4: #d1d9f920;
+  --gray-a5: #d7ddfd28;
+  --gray-a6: #d9defc33;
+  --gray-a7: #dae2fd43;
+  --gray-a8: #e0e3fd60;
+  --gray-a9: #e0e4fd70;
+  --gray-a10: #e3e7fd7e;
+  --gray-a11: #eff0feb9;
+  --gray-a12: #fdfdffef;
+
+  --gray-contrast: #ffffff;
+  --gray-surface: rgba(0, 0, 0, 0.05);
+  --gray-indicator: #6c6e79;
+  --gray-track: #6c6e79;
+
+  --purple-1: #160a23;
+  --purple-2: #1f0e30;
+  --purple-3: #360458;
+  --purple-4: #470078;
+  --purple-5: #530089;
+  --purple-6: #5f0297;
+  --purple-7: #6f22aa;
+  --purple-8: #863fc5;
+  --purple-9: #8d46cc;
+  --purple-10: #7f36bc;
+  --purple-11: #d099ff;
+  --purple-12: #eed5ff;
+
+  --purple-a1: #5100f714;
+  --purple-a2: #7a00fa22;
+  --purple-a3: #8c00fd4d;
+  --purple-a4: #8d00fd6f;
+  --purple-a5: #9400ff81;
+  --purple-a6: #9c00ff90;
+  --purple-a7: #a42cffa4;
+  --purple-a8: #ac4effc1;
+  --purple-a9: #ae54fec9;
+  --purple-a10: #a944feb8;
+  --purple-a11: #d099ff;
+  --purple-a12: #eed5ff;
+
+  --purple-contrast: #fff;
+  --purple-surface: #2d0c4f80;
+  --purple-indicator: #8d46cc;
+  --purple-track: #8d46cc;
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  @media (color-gamut: p3) {
+    .dark {
+      --gray-1: oklch(17.8% 0.0042 277.7);
+      --gray-2: oklch(21.5% 0.004 277.7);
+      --gray-3: oklch(25.5% 0.0055 277.7);
+      --gray-4: oklch(28.4% 0.0075 277.7);
+      --gray-5: oklch(31.4% 0.0089 277.7);
+      --gray-6: oklch(35% 0.01 277.7);
+      --gray-7: oklch(40.2% 0.0121 277.7);
+      --gray-8: oklch(49.2% 0.0157 277.7);
+      --gray-9: oklch(54% 0.0167 277.7);
+      --gray-10: oklch(58.6% 0.0165 277.7);
+      --gray-11: oklch(77% 0.0138 277.7);
+      --gray-12: oklch(94.9% 0.0026 277.7);
+
+      --gray-a1: color(display-p3 0.0667 0.0667 0.9412 / 0.009);
+      --gray-a2: color(display-p3 0.8 0.8 0.9804 / 0.043);
+      --gray-a3: color(display-p3 0.851 0.898 0.9882 / 0.085);
+      --gray-a4: color(display-p3 0.8392 0.8706 1 / 0.122);
+      --gray-a5: color(display-p3 0.8471 0.8745 1 / 0.156);
+      --gray-a6: color(display-p3 0.8784 0.898 1 / 0.194);
+      --gray-a7: color(display-p3 0.8745 0.9059 0.9961 / 0.257);
+      --gray-a8: color(display-p3 0.8941 0.9059 1 / 0.37);
+      --gray-a9: color(display-p3 0.8902 0.9098 1 / 0.433);
+      --gray-a10: color(display-p3 0.902 0.9176 1 / 0.488);
+      --gray-a11: color(display-p3 0.9451 0.949 1 / 0.719);
+      --gray-a12: color(display-p3 0.9922 0.9922 1 / 0.937);
+
+      --gray-contrast: #ffffff;
+      --gray-surface: color(display-p3 0 0 0 / 5%);
+      --gray-indicator: oklch(54% 0.0167 277.7);
+      --gray-track: oklch(54% 0.0167 277.7);
+
+      --purple-1: oklch(17.8% 0.0504 304.8);
+      --purple-2: oklch(21% 0.0654 304.8);
+      --purple-3: oklch(26.8% 0.1336 304.8);
+      --purple-4: oklch(31% 0.1844 304.8);
+      --purple-5: oklch(34.7% 0.1984 304.8);
+      --purple-6: oklch(38.9% 0.2004 304.8);
+      --purple-7: oklch(44.6% 0.2004 304.8);
+      --purple-8: oklch(52.6% 0.2004 304.8);
+      --purple-9: oklch(54.7% 0.2004 304.8);
+      --purple-10: oklch(50.1% 0.2004 304.8);
+      --purple-11: oklch(78.1% 0.2004 304.8);
+      --purple-12: oklch(91.1% 0.096 304.8);
+
+      --purple-a1: color(display-p3 0.2314 0 0.9961 / 0.072);
+      --purple-a2: color(display-p3 0.4549 0.0039 1 / 0.122);
+      --purple-a3: color(display-p3 0.5137 0 1 / 0.282);
+      --purple-a4: color(display-p3 0.5176 0 1 / 0.412);
+      --purple-a5: color(display-p3 0.5373 0.0039 1 / 0.484);
+      --purple-a6: color(display-p3 0.5765 0.0471 1 / 0.538);
+      --purple-a7: color(display-p3 0.6078 0.2078 1 / 0.618);
+      --purple-a8: color(display-p3 0.6471 0.3333 1 / 0.727);
+      --purple-a9: color(display-p3 0.6627 0.3647 1 / 0.757);
+      --purple-a10: color(display-p3 0.6431 0.302 1 / 0.69);
+      --purple-a11: color(display-p3 0.8039 0.6235 1 / 0.975);
+      --purple-a12: color(display-p3 0.9294 0.851 1 / 0.988);
+
+      --purple-contrast: #fff;
+      --purple-surface: color(display-p3 0.1569 0.051 0.2902 / 0.5);
+      --purple-indicator: oklch(54.7% 0.2004 304.8);
+      --purple-track: oklch(54.7% 0.2004 304.8);
+    }
+  }
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  @media (color-gamut: p3) {
+    :root {
+      --gray-1: oklch(99.1% 0.0015 277.7);
+      --gray-2: oklch(98.2% 0.003 277.7);
+      --gray-3: oklch(95.6% 0.0045 277.7);
+      --gray-4: oklch(93.1% 0.0061 277.7);
+      --gray-5: oklch(91% 0.0077 277.7);
+      --gray-6: oklch(88.8% 0.0093 277.7);
+      --gray-7: oklch(85.3% 0.0117 277.7);
+      --gray-8: oklch(79.4% 0.016 277.7);
+      --gray-9: oklch(64.6% 0.0165 277.7);
+      --gray-10: oklch(61% 0.0161 277.7);
+      --gray-11: oklch(50.3% 0.0139 277.7);
+      --gray-12: oklch(24.1% 0.0099 277.7);
+
+      --gray-a1: color(display-p3 0.0235 0.0235 0.349 / 0.012);
+      --gray-a2: color(display-p3 0.0235 0.0235 0.349 / 0.024);
+      --gray-a3: color(display-p3 0.0078 0.0667 0.2549 / 0.063);
+      --gray-a4: color(display-p3 0.0118 0.051 0.2157 / 0.095);
+      --gray-a5: color(display-p3 0.0039 0.0392 0.2 / 0.122);
+      --gray-a6: color(display-p3 0.0039 0.0275 0.1804 / 0.153);
+      --gray-a7: color(display-p3 0.0078 0.0275 0.1843 / 0.197);
+      --gray-a8: color(display-p3 0.0039 0.0314 0.1765 / 0.275);
+      --gray-a9: color(display-p3 0.0039 0.0196 0.1059 / 0.455);
+      --gray-a10: color(display-p3 0.0039 0.0196 0.098 / 0.499);
+      --gray-a11: color(display-p3 0 0.0078 0.0588 / 0.616);
+      --gray-a12: color(display-p3 0 0.0039 0.0275 / 0.883);
+
+      --gray-contrast: #ffffff;
+      --gray-surface: color(display-p3 1 1 1 / 80%);
+      --gray-indicator: oklch(64.6% 0.0165 277.7);
+      --gray-track: oklch(64.6% 0.0165 277.7);
+
+      --purple-1: oklch(99.3% 0.0046 304.8);
+      --purple-2: oklch(98.2% 0.0112 304.8);
+      --purple-3: oklch(95.9% 0.0292 304.8);
+      --purple-4: oklch(93.3% 0.0475 304.8);
+      --purple-5: oklch(90.1% 0.0663 304.8);
+      --purple-6: oklch(86% 0.0866 304.8);
+      --purple-7: oklch(80.4% 0.1134 304.8);
+      --purple-8: oklch(73.3% 0.15 304.8);
+      --purple-9: oklch(25.7% 0.1336 304.8);
+      --purple-10: oklch(34.1% 0.1336 304.8);
+      --purple-11: oklch(51.5% 0.15 304.8);
+      --purple-12: oklch(32.2% 0.1336 304.8);
+
+      --purple-a1: color(display-p3 0.349 0.0235 1 / 0.012);
+      --purple-a2: color(display-p3 0.3882 0.0196 0.8784 / 0.032);
+      --purple-a3: color(display-p3 0.3961 0.0078 0.9451 / 0.071);
+      --purple-a4: color(display-p3 0.3843 0.0039 0.9333 / 0.114);
+      --purple-a5: color(display-p3 0.3843 0.0039 0.9294 / 0.165);
+      --purple-a6: color(display-p3 0.3765 0.0039 0.9333 / 0.232);
+      --purple-a7: color(display-p3 0.3569 0.0039 0.8784 / 0.322);
+      --purple-a8: color(display-p3 0.3529 0.0039 0.8471 / 0.436);
+      --purple-a9: color(display-p3 0.1686 0 0.3059 / 0.985);
+      --purple-a10: color(display-p3 0.1608 0 0.3333 / 0.875);
+      --purple-a11: color(display-p3 0.2196 0 0.498 / 0.695);
+      --purple-a12: color(display-p3 0.1608 0 0.3216 / 0.899);
+
+      --purple-contrast: #fff;
+      --purple-surface: color(display-p3 0.9765 0.9608 1 / 0.8);
+      --purple-indicator: oklch(25.7% 0.1336 304.8);
+      --purple-track: oklch(25.7% 0.1336 304.8);
+    }
+  }
+}

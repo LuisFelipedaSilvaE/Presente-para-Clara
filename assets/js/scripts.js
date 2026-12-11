@@ -1,4 +1,4 @@
-const dialogContainer = document.querySelector(".dialog-container");
+const dialogMask = document.querySelector(".dialog-mask");
 const dialog = document.querySelector(".dialog");
 const mobileMenu = document.querySelector("#mobile-menu");
 const yuubeeForm = document.querySelector("#ask-yuubee-form");
@@ -12,6 +12,7 @@ const carouselDownArrow = document.querySelector(".carousel-arrow-down");
 const skills = document.querySelectorAll(".skill");
 const likeButtons = document.querySelectorAll(".like-button");
 const likeEverySkinButton = document.querySelector(".like-all-button");
+const changeModeButton = document.querySelector(".change-mode-btn");
 const skillDescription = [
   {
     name: `Feline Friendship`,
@@ -109,6 +110,7 @@ const dots = [..."..."].map((dot, index) => {
   return dotSpan;
 });
 let isEverySkinLiked;
+const darkMode = window.matchMedia("(prefers-color-scheme: dark)");
 
 document.addEventListener("DOMContentLoaded", () => {
   const savedLikedSkins = JSON.parse(localStorage.getItem("liked-skins"));
@@ -229,43 +231,47 @@ document.querySelector("#close-dialog").addEventListener("click", () => {
   clearDialogStyles();
 });
 
+dialogMask.addEventListener("click", () => {
+  clearDialogStyles();
+});
+
 document.querySelectorAll(".skin-cell").forEach((img, index) => {
   img.addEventListener("click", () => {
     let dialogColors = [
-      "rgb(51, 0, 85)",
+      "rgb(101 115 161)",
       "rgb(15, 195, 195)",
       "rgb(255, 65, 95)",
       "rgb(255, 175, 100)",
-      "rgb(220, 195, 220)",
+      "rgb(112 71 168)",
       "rgb(135, 120, 255)",
-      "rgb(255, 160, 205)"
+      "rgb(230 80 168)"
     ];
-    let dialogSpan = [img.dataset.rarity, img.dataset.limited];
-    let src = img.getAttribute("src");
-    let alt = img.getAttribute("alt");
+    const skinRarity = img.dataset.rarity;
+    const isLimited = img.dataset.limited === "No" ? false : true;
+    const currentColor = dialogColors[index];
 
-    dialogContainer.style.color = dialogColors[index];
-    dialogContainer.style.display = "flex";
+    const src = img.getAttribute("src");
+    const alt = img.getAttribute("alt");
 
-    setTimeout(() => {
-      dialogContainer.style.opacity = 100;
-    }, 0);
-
-    setTimeout(() => {
-      dialog.style.opacity = 100;
-    }, 0);
-
-    setTimeout(() => {
-      dialog.style.scale = 1;
-    }, 0);
+    dialog.style.color = currentColor;
+    dialog.classList.add("open");
+    dialogMask.classList.add("open");
 
     document.querySelector(".dialog-heading h3").innerHTML = img.dataset.title;
 
     document
-      .querySelectorAll(".dialog-content > h4 > span")
-      .forEach((span, i) => {
-        span.textContent = dialogSpan[i];
+      .querySelectorAll(".dialog-content > .skin-info > h4")
+      .forEach((element) => {
+        element.style.background = `color-mix(${currentColor}, transparent 80%)`;
       });
+
+    document.querySelector(
+      ".dialog-content > .skin-info > .skin-rarity"
+    ).textContent = skinRarity;
+
+    document.querySelector(
+      ".dialog-content > .skin-info > .is-skin-limited"
+    ).style.display = isLimited ? "block" : "none";
 
     document.querySelector("#dialog-img").setAttribute("src", src);
     document.querySelector("#dialog-img").setAttribute("alt", alt);
@@ -469,12 +475,8 @@ function enableCarouselDownArrow() {
 }
 
 function clearDialogStyles() {
-  dialogContainer.style.opacity = 0;
-  setTimeout(() => {
-    dialogContainer.style.display = "none";
-  }, 300);
-  dialog.style.opacity = 0;
-  dialog.style.scale = 0;
+  dialogMask.classList.remove("open");
+  dialog.classList.remove("open");
 }
 
 function togglingMenuStyles() {
@@ -482,3 +484,57 @@ function togglingMenuStyles() {
   menuAnimation.classList.toggle("toggle-animation-complementation");
   mobileMenu.classList.toggle("x-menu");
 }
+
+function toggleDarkMode() {
+  document.querySelector("html").classList.toggle("dark");
+}
+
+const preferredMode = localStorage.getItem("preferred-mode");
+
+function toggleIfPrefersDark() {
+  if (preferredMode === null) {
+    const darkMode = window.matchMedia("(prefers-color-scheme: dark)");
+    if (darkMode.matches) {
+      toggleDarkMode();
+    }
+  }
+
+  if (preferredMode === "dark") {
+    toggleDarkMode();
+  }
+}
+
+function toggleModeAnimation(className) {
+  changeModeButton.firstElementChild.classList.toggle(className);
+}
+
+const moonIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon preview-icon"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>`;
+const sunIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun preview-icon"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`;
+
+changeModeButton.addEventListener("click", () => {
+  const isDark = document.documentElement.classList.contains("dark");
+  const icon = changeModeButton.firstElementChild;
+
+  changeModeButton.disabled = true;
+  mainMenu.classList.add("transition-300");
+
+  icon.classList.remove("fade-in");
+  icon.classList.add("fade-out");
+
+  localStorage.setItem("preferred-mode", isDark ? "light" : "dark");
+
+  setTimeout(() => {
+    toggleDarkMode();
+    changeModeButton.innerHTML = isDark ? moonIcon : sunIcon;
+
+    const nextIcon = changeModeButton.firstElementChild;
+    nextIcon.classList.add("fade-in");
+  }, 300);
+
+  setTimeout(() => {
+    mainMenu.classList.remove("transition-300");
+    changeModeButton.disabled = false;
+  }, 600);
+});
+
+toggleIfPrefersDark();

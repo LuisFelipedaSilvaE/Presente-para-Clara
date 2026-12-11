@@ -25,7 +25,7 @@
       <div class="mid-child"></div>
       <div class="last-child"></div>
     </div>
-    <aside class="menu white-bg">
+    <aside class="menu">
       <div class="animation-complementation"></div>
       <div class="main-content menu-content">
         <div class="nav-menu-content">
@@ -45,24 +45,48 @@
               Clara.
             </a>
           </h1>
-          <nav>
-            <ul id="navigation">
-              <li><a href="#intro">intro</a></li>
-              <li><a href="#skills">skills</a></li>
-              <li><a href="#gallery">gallery</a></li>
-              <li><a href="#top1">top 1</a></li>
-              <li><a href="#pricing">pricing</a></li>
-              <li><a href="#contact">contact</a></li>
-              <li><a href="#ask">ask YuuBee</a></li>
-            </ul>
-          </nav>
+          <div class="nav-container">
+            <nav>
+              <ul id="navigation">
+                <li><a href="#intro">intro</a></li>
+                <li><a href="#skills">skills</a></li>
+                <li><a href="#gallery">gallery</a></li>
+                <li><a href="#top1">top 1</a></li>
+                <li><a href="#pricing">pricing</a></li>
+                <li><a href="#contact">contact</a></li>
+                <li><a href="#ask">ask YuuBee</a></li>
+              </ul>
+            </nav>
+            <button class="change-mode-btn">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-sun preview-icon"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2" />
+                <path d="M12 20v2" />
+                <path d="m4.93 4.93 1.41 1.41" />
+                <path d="m17.66 17.66 1.41 1.41" />
+                <path d="M2 12h2" />
+                <path d="M20 12h2" />
+                <path d="m6.34 17.66-1.41 1.41" />
+                <path d="m19.07 4.93-1.41 1.41" />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
     </aside>
 
-    <!-- <div class="menu-spacing"></div> -->
-
-    <section id="home" class="main-bg">
+    <section id="home">
       <div class="main-content intro-content">
         <div class="intro-text-content">
           <h2>Introduction</h2>
@@ -84,7 +108,7 @@
       </div>
     </section>
 
-    <section id="intro" class="white-bg">
+    <section id="intro">
       <div class="main-content top3-content">
         <h2>Who's Yuumi?</h2>
         <p>
@@ -103,7 +127,7 @@
       </div>
     </section>
 
-    <section id="skills" class="main-bg">
+    <section id="skills">
       <div class="grid-one-content main-content">
         <h2 class="grid-main-heading">Skills</h2>
         <p class="grid-description">
@@ -119,7 +143,7 @@
                 width="24"
                 height="24"
                 viewBox="0 0 24 24"
-                fill="white"
+                fill="currentColor"
                 stroke="currentColor"
                 stroke-width="2"
                 stroke-linecap="round"
@@ -177,7 +201,7 @@
                 width="24"
                 height="24"
                 viewBox="0 0 24 24"
-                fill="white"
+                fill="currentColor"
                 stroke="currentColor"
                 stroke-width="2"
                 stroke-linecap="round"
@@ -210,7 +234,7 @@
       </div>
     </section>
 
-    <section id="gallery" class="white-bg">
+    <section id="gallery">
       <div class="grid-one-content main-content">
         <h2 class="grid-main-heading">Skins Gallery</h2>
         <div>
@@ -441,7 +465,7 @@
       </div>
     </section>
 
-    <section id="top1" class="main-bg">
+    <section id="top1">
       <div class="grid-one-content main-content">
         <h2 class="grid-main-heading">Top 1 Skin</h2>
         <div class="grid-two">
@@ -497,7 +521,7 @@
       </div>
     </section>
 
-    <section id="pricing" class="white-bg">
+    <section id="pricing">
       <div class="main-content top3-content">
         <h2>Pricing</h2>
         <p>
@@ -553,7 +577,7 @@
       </div>
     </section>
 
-    <section id="contact" class="main-bg">
+    <section id="contact">
       <div class="main-content intro-content">
         <div class="intro-text-content">
           <h2>Contact us</h2>
@@ -680,7 +704,7 @@
       </div>
     </section>
 
-    <footer id="footer" class="footer white-bg">
+    <footer id="footer" class="footer">
       <p>Feito com <span class="heart">❤️</span> por Luis Felipe</p>
       <p>Para: Maria Clara Barros Rodriguez</p>
     </footer>
@@ -691,7 +715,7 @@
         width="24"
         height="24"
         viewBox="0 0 24 24"
-        fill="white"
+        fill="currentColor"
         stroke="currentColor"
         stroke-width="2"
         stroke-linecap="round"
@@ -704,19 +728,20 @@
       </svg>
     </a>
 
-    <div class="dialog-container">
-      <div class="dialog">
-        <div class="dialog-heading">
-          <h3></h3>
-          <div id="close-dialog" class="dialog-x-menu">
-            <div class="first-child"></div>
-            <div class="last-child"></div>
-          </div>
+    <div class="dialog-mask"></div>
+    <div class="dialog">
+      <div class="dialog-heading">
+        <h3></h3>
+        <div id="close-dialog" class="dialog-x-menu">
+          <div class="first-child"></div>
+          <div class="last-child"></div>
         </div>
-        <div class="dialog-content">
-          <img id="dialog-img" src="" alt="" />
-          <h4>Rarity: <span></span></h4>
-          <h4>Limited: <span></span></h4>
+      </div>
+      <div class="dialog-content">
+        <img style="position: relative" id="dialog-img" src="" alt="" />
+        <div class="skin-info">
+          <h4 class="skin-rarity"></h4>
+          <h4 class="is-skin-limited">Limited</h4>
         </div>
       </div>
     </div>

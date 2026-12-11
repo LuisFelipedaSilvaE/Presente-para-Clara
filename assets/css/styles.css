@@ -207,6 +207,7 @@ table th {
 }
 
 .main-content {
+  width: 100%;
   max-width: 120rem;
   margin: 0 auto;
   padding: var(--spacing-3xl) var(--spacing-2xl);
@@ -220,7 +221,13 @@ button {
 }
 
 section:not(#ask) {
-  min-height: calc(100vh - var(--nav-min-height));
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+section:not(#ask) > .main-content {
+  flex: 1;
 }
 
 section:nth-of-type(odd) {
@@ -345,9 +352,8 @@ section:nth-of-type(even) textarea::placeholder {
 .intro-content {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 1.5fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
   gap: var(--spacing-xl);
-  min-height: 100vh;
 }
 
 .intro-text-content,
@@ -367,13 +373,13 @@ section:nth-of-type(even) textarea::placeholder {
 }
 
 .top3-content {
+  min-width: 0;
   max-width: 64rem;
   display: flex;
   gap: var(--spacing-xl);
   flex-flow: column nowrap;
   justify-content: center;
   text-align: center;
-  min-height: 100vh;
 }
 
 .centered-heading {
@@ -402,6 +408,7 @@ section:nth-of-type(even) textarea::placeholder {
 
 .carousel {
   width: max-content;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -598,7 +605,6 @@ section:nth-of-type(even) textarea::placeholder {
   flex-flow: column wrap;
   gap: var(--spacing-xl);
   justify-content: center;
-  min-height: 100vh;
 }
 
 .grid-main-heading {
@@ -671,8 +677,9 @@ section:nth-of-type(even) textarea::placeholder {
 }
 
 .ask-yuubee-container img {
-  width: 36rem;
-  height: 36rem;
+  width: 100%;
+  max-width: 36rem;
+  height: auto;
 }
 
 .ask-yuubee-container .options {
@@ -1504,7 +1511,7 @@ body .full-width {
 
 @media (max-width: 800px) {
   .intro-content {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .contact-form {
